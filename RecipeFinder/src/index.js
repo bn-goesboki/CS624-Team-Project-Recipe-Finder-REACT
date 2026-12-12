@@ -11,7 +11,7 @@ import Home from './Home/Home'
 import Search from './Search/Search'
 import Favorites from './Favorites/Favorites'
 import RecipeDetails from './RecipeDetails/RecipeDetails'
-// import ShoppingList from './ShoppingList/ShoppingList'   // todo, see ShoppingList.js for details
+import ShoppingList from './ShoppingList/ShoppingList'
 
 import { colors } from './theme' // color for the header and tab bar, use theme.js
 
@@ -20,6 +20,7 @@ const Tab = createBottomTabNavigator()
 const HomeStack = createNativeStackNavigator()
 const SearchStack = createNativeStackNavigator()
 const FavoritesStack = createNativeStackNavigator()
+const ShoppingListStack = createNativeStackNavigator()
 
 // Do a shared header style for every stack
 // learn about shared header style for every stack
@@ -45,8 +46,16 @@ const HomeNav = () => (
 
 // search
 const SearchNav = () => (
-  // code goes here — same pattern as HomeNav: 'Search' screen + 'RecipeDetails' screen
-  null
+  <SearchStack.Navigator screenOptions={stackOptions}>
+    <SearchStack.Screen name='Search' component={Search} />
+    <SearchStack.Screen name='RecipeDetails' component={RecipeDetails} options={detailsOptions} />
+  </SearchStack.Navigator>
+)
+
+const ShoppingListNav = () => (
+  <ShoppingListStack.Navigator screenOptions={stackOptions}>
+    <ShoppingListStack.Screen name='ShoppingList' component={ShoppingList} options={{ title: 'Shopping List' }} />
+  </ShoppingListStack.Navigator>
 )
 
 // favorites
@@ -71,6 +80,7 @@ const Tabs = () => (
       <Tab.Screen name='HomeTab' component={HomeNav} options={{ title: 'Home' }} />
       <Tab.Screen name='SearchTab' component={SearchNav} options={{ title: 'Search' }} />
       <Tab.Screen name='FavoritesTab' component={FavoritesNav} options={{ title: 'Favorites' }} />
+      <Tab.Screen name='ShoppingListTab' component={ShoppingListNav} options={{ title: 'Shopping List' }} />
     </Tab.Navigator>
   </NavigationContainer>
 )
