@@ -1,6 +1,5 @@
 // Owner: Brandon
 // First screen of the Home tab
-// not done
 
 import React from 'react'
 import { View, Text, StyleSheet, ScrollView } from 'react-native'
@@ -9,6 +8,7 @@ import RecipeContext from '../RecipeContext'
 import RecipeCard from '../components/RecipeCard'
 import Button from '../components/Button'
 import { colors } from '../theme'
+import CenterMessage from '../components/CenterMessage'
 
 // Home screen
 export default class Home extends React.Component {
@@ -22,28 +22,27 @@ export default class Home extends React.Component {
     })
   }
 
-  // switch tabs
+    // switch tabs (chapter 6.2 Cities.js goToTab); tab names are in src/index.js
   goToTab = (tabName) => {
-    // finish later — use code from 6.2 Cities.js goToTab(tabName)
+    this.props.navigation.navigate(tabName)
   }
 
   render() {
     const { recipes } = this.context
-    // TODO: decide how many recipes to show, right now just doing 3
     const featured = recipes.slice(0, 3)
 
-    // TODO: add a 1-liner description in the <Text> below
     return (
       <ScrollView style={styles.container}>
         <Text style={styles.heading}>Recipe Finder</Text>
         <Text style={styles.intro}>
-          {/* finish code later — app description */}
+          Search recipes, view ingredients and steps, save favorites, and build a shopping list.
         </Text>
 
-        {/* todo search button goes to search tab */}
-        {/* same here but favorites tab */}
+        <Button title='Search Recipes' onPress={() => this.goToTab('SearchTab')} />
+        <Button title='My Favorites' onPress={() => this.goToTab('FavoritesTab')} />
 
         <Text style={styles.sectionTitle}>Featured</Text>
+        {!featured.length && <CenterMessage message='No recipes yet' />}
         {
           featured.map((item) => (
             <RecipeCard key={item.id} recipe={item} onPress={() => this.navigate(item)} />

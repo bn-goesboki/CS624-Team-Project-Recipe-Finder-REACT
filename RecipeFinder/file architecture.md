@@ -1,6 +1,4 @@
 # Recipe Finder — File Architecture
-# I used Ai to help format the markdown file.
-# Brandon Neale (originator)
 
 Chapter 6.2 (Cities app), with navigation updated is the main structure of the code for this.
 
@@ -49,11 +47,3 @@ RecipeFinder/
         └── ShoppingList.js          [unassigned]  placeholder
 ```
 
-
-## Stuff we need to solve:
-
-- **Shopping list:** placeholder file only, not in navigation.
-- **Persistence:** currently resets every time app loads
-- **Recipe Database:** we can add manually or generate a large quantity with Ai tools
-- **Theme color:** using 6.2 default `#1976D2`
-- **More....** added from all as needed

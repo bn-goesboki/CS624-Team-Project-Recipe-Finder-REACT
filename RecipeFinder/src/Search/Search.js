@@ -7,9 +7,11 @@ import { useNavigation } from '@react-navigation/native'
 
 import RecipeContext from '../RecipeContext'
 import SearchBar from './SearchBar'
-import React, { useState, useContext } from 'react'
-import RecipeContext from '../RecipeContext'
-import SearchBar from '../components/SearchBar'
+import { colors } from '../theme'
+
+// import React, { useState, useContext } from 'react' *peer review - deleted this as a duplicate from line 4
+// import RecipeContext from '../RecipeContext' *peer review - deleted this as a duplicate from line 8
+// import SearchBar from '../components/SearchBar'. *peer review - deleted this as a duplicate from line 9
 
 export default function SearchScreen() {
   const [searchText, setSearchText] = useState('')
@@ -48,7 +50,7 @@ export default function SearchScreen() {
       />
 
       <Text style={styles.resultCount}>
-        {filteredRecipes.length} recipes found
+        {filteredRecipes.length} recipe{filteredRecipes.length === 1 ? '' : 's'} found {/* peer review - added singular/plural handling */}
       </Text>
 
       <FlatList
@@ -88,42 +90,42 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: "#fff",
+    backgroundColor: colors.background,
   },
   title: {
     fontSize: 26,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 20,
   },
   resultCount: {
     fontSize: 14,
-    color: "#666",
+    color: colors.textSecondary,
     marginBottom: 12,
   },
   recipeCard: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: colors.surface,
     padding: 15,
     borderRadius: 10,
     marginBottom: 12,
   },
   recipeName: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 5,
   },
   category: {
     fontSize: 14,
-    color: "#666",
+    color: colors.textSecondary,
     marginBottom: 5,
   },
   ingredients: {
     fontSize: 14,
-    color: "#555",
+    color: colors.textBody,
   },
   emptyText: {
-    textAlign: "center",
+    textAlign: 'center',
     marginTop: 30,
-    color: "#888",
+    color: colors.textMuted,
     fontSize: 16,
   },
-});
+})
