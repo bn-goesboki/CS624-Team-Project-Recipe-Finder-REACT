@@ -1,40 +1,42 @@
 // Owner: Jacqueline
 // Find and display recipes based on search criteria.
 
-import React, { useState } from "react";
-import {View, Text, FlatList, TouchableOpacity, StyleSheet } from "react-native";
+import React, { useContext, useState } from 'react'
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 
-import { useRouter } from "expo-router";
-import SearchBar from "../components/SearchBar";
-import { recipes } from "../data/recipes";
+import RecipeContext from '../RecipeContext'
+import SearchBar from './SearchBar'
+import React, { useState, useContext } from 'react'
+import RecipeContext from '../RecipeContext'
+import SearchBar from '../components/SearchBar'
 
 export default function SearchScreen() {
-  const [searchText, setSearchText] = useState("");
-  const router = useRouter();
+  const [searchText, setSearchText] = useState('')
+  const { recipes } = useContext(RecipeContext)
+  const navigation = useNavigation()
 
   // Filter recipes by name or ingredient
   const filteredRecipes = recipes.filter((recipe) => {
-    const keyword = searchText.trim().toLowerCase();
+    const keyword = searchText.trim().toLowerCase()
 
-    const matchesName = recipe.name
-      .toLowerCase()
-      .includes(keyword);
+    const matchesName = recipe.name.toLowerCase().includes(keyword)
 
-    const matchesIngredient = recipe.ingredients.some(
-      (ingredient) =>
-        ingredient.toLowerCase().includes(keyword)
-    );
+    const matchesIngredient = (recipe.ingredients || []).some((ingredient) => {
+      const ingredientName = typeof ingredient === 'string' ? ingredient : ingredient.name || ''
+      return ingredientName.toLowerCase().includes(keyword)
+    })
 
-    return matchesName || matchesIngredient;
-  });
+    return matchesName || matchesIngredient
+  })
 
   // Open the selected recipe
   const openRecipe = (recipe) => {
-    router.push({
-      pathname: "/recipe/[id]",
-      params: { id: String(recipe.id) },
-    });
-  };
+    navigation.navigate('RecipeDetails', {
+      recipeId: recipe.id,
+      recipeName: recipe.name
+    })
+  }
 
   return (
     <View style={styles.container}>
@@ -66,7 +68,9 @@ export default function SearchScreen() {
             </Text>
 
             <Text style={styles.ingredients}>
-              Ingredients: {item.ingredients.join(", ")}
+              Ingredients: {(item.ingredients || []).map((ingredient) => (
+                typeof ingredient === 'string' ? ingredient : ingredient.name
+              )).join(', ')}
             </Text>
           </TouchableOpacity>
         )}
@@ -77,7 +81,7 @@ export default function SearchScreen() {
         }
       />
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
