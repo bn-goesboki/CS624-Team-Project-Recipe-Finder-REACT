@@ -1,10 +1,8 @@
 // DRI's - Team
-// Brandon - used Ai to learn about async storage and implementation here.
-// Additional Ai use for conventional naming of functions and camel case naming but they can be changed to whatever.
-
+// App state (recipes, favorites, shopping list) and RecipeContext.Provider
 
 import React, { Component } from 'react'
-import AsyncStorage from '@react-native-async-storage/async-storage' // save data to device, look at 6.3 for code idea
+import AsyncStorage from '@react-native-async-storage/async-storage' // save data to the device (textbook 6.3)
 
 import Tabs from './src'
 import RecipeContext from './src/RecipeContext'
@@ -24,13 +22,15 @@ export default class App extends Component {
     shoppingList: []
   }
 
-  async componentDidMount() { // camel case naming was arbitrarily chosen by me, Brandon, to match the other functions in this file.  I don't know if it is conventional or not.
+  async componentDidMount() {
     try {
-      const saved = await AsyncStorage.getItem(FAVORITES_KEY)
+        const saved = await AsyncStorage.getItem(FAVORITES_KEY)
       if (saved) {
-        const favorites = JSON.parse(saved)
-        if (Array.isArray(favorites)) {
-          this.setState({ favorites })
+        const loaded = JSON.parse(saved)
+        if (Array.isArray(loaded)) {
+          this.setState((prev) => ({
+            favorites: [...new Set([...loaded, ...prev.favorites])]
+          }))
         }
       }
     } catch (e) {
@@ -42,7 +42,7 @@ export default class App extends Component {
       if (saved) {
         const shoppingList = JSON.parse(saved)
         if (Array.isArray(shoppingList)) {
-          this.setState({ shoppingList })
+          this.setState((prev) => ({ shoppingList: [...shoppingList, ...prev.shoppingList] }))
         }
       }
     } catch (e) {
@@ -51,28 +51,26 @@ export default class App extends Component {
   }
 
   // Owner: Vishal — write the favorites array to the device
-  saveFavorites = (favorites) => { // camel case naming was arbitrarily chosen by me, Brandon, to match the other functions in this file.  I don't know if it is conventional or not.
+  saveFavorites = (favorites) => {
     AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites))
       .catch((e) => console.log('error saving favorites: ', e))
   }
 
   // Owner: Vishal — add id if missing, remove id if present, then this.setState({ favorites })
   // pattern reference: PE03 toggleComplete / deleteTodo (map + filter)
-  toggleFavorite = (recipeId) => { // camel case naming was arbitrarily chosen by me, Brandon, to match the other functions in this file.  I don't know if it is conventional or not.
-    let favorites
-    if (this.state.favorites.includes(recipeId)) {
-      // already a favorite -> remove it
-      favorites = this.state.favorites.filter((id) => id !== recipeId)
-    } else {
-      // not a favorite yet -> add it to the end
-      favorites = [...this.state.favorites, recipeId]
-    }
-    this.setState({ favorites })
-    this.saveFavorites(favorites)
+  toggleFavorite = (recipeId) => {
+    this.setState(
+      (prev) => ({
+        favorites: prev.favorites.includes(recipeId)
+          ? prev.favorites.filter((id) => id !== recipeId)
+          : [...prev.favorites, recipeId]
+      }),
+      () => this.saveFavorites(this.state.favorites)
+    )
   }
 
   // Owner: Vishal — return true when recipeId is in this.state.favorites
-  isFavorite = (recipeId) => { // camel case naming was arbitrarily chosen by me, Brandon, to match the other functions in this file.  I don't know if it is conventional or not.
+  isFavorite = (recipeId) => {
     return this.state.favorites.includes(recipeId)
   }
 
@@ -82,13 +80,13 @@ export default class App extends Component {
   }
 
   updateShoppingList = (update) => {
-  this.setState(
-    (prevState) => ({
+    this.setState(
+      (prevState) => ({
       shoppingList: update(prevState.shoppingList)
-    }),  () => { this.saveShoppingList(this.state.shoppingList)
-    }
-  )
-}
+      }),  () => { this.saveShoppingList(this.state.shoppingList)
+      }
+    )
+  }
 
 addIngredients = (ingredients) => {
   if (!Array.isArray(ingredients)) return
@@ -148,16 +146,16 @@ addIngredients = (ingredients) => {
   }
 
   editIngredient = (ingredientId, name) => {
-  const trimmedName = name.trim()
-  const normalizedName = normalizeIngredient(trimmedName)
+    const trimmedName = name.trim()
+    const normalizedName = normalizeIngredient(trimmedName)
 
-  if (!trimmedName) return
+    if (!trimmedName) return
 
-  this.updateShoppingList((current) => {
-    const duplicate = current.some((item) =>
-      item.id !== ingredientId &&
-      normalizeIngredient(item.name) === normalizedName
-    )
+    this.updateShoppingList((current) => {
+      const duplicate = current.some((item) =>
+        item.id !== ingredientId &&
+        normalizeIngredient(item.name) === normalizedName
+      )
 
     if (duplicate) return current
 
@@ -169,18 +167,16 @@ addIngredients = (ingredients) => {
             name: trimmedName
           }
         : item
-    )
-  })
-}
+      )
+    })
+  }
   clearShoppingList = () => {
     this.updateShoppingList(() => [])
   }
 
   render() {
-    // Owner: Brandon - confirm final value keys with team before TP03
     return (
-      
-      <RecipeContext.Provider // reference: chapter 6.2 screenProps was replace with this.  I am learning more about this from the react docs so don't know if this works or is correct yet.
+      <RecipeContext.Provider
         value={{
           recipes: this.state.recipes,
           favorites: this.state.favorites,

@@ -11,10 +11,10 @@ import { colors } from '../theme'
 const RecipeCard = ({ recipe, onPress }) => (
   <TouchableOpacity onPress={onPress}>
     <View style={styles.cardContainer}>
-      {/* code goes here — <Image source={recipe.image} style={styles.image} /> */}
+      {recipe.image ? <Image source={recipe.image} style={styles.image} /> : null}
       <View style={styles.textContainer}>
         <Text style={styles.name}>{recipe.name}</Text>
-        {/* code goes here — category + prepTime line using styles.info */}
+        <Text style={styles.info}>{recipe.category} · {recipe.prepTime}</Text>
       </View>
     </View>
   </TouchableOpacity>

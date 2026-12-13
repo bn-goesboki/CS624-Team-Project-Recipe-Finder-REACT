@@ -1,6 +1,3 @@
-// Brandon
-// Navigation and routingconfig - usingchapter 6.2 listing 6.2 pattern code design with changing but removing push and use v7 createNativeStackNavigator instead of createStackNavigator.
-// learn more about the new v7 createNativeStackNavigator and how to use it with the bottom tab navigator. The code is based on the chapter 6.2 pattern but with some changes to fit the recipe finder app.
 
 import React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
@@ -23,17 +20,16 @@ const FavoritesStack = createNativeStackNavigator()
 const ShoppingListStack = createNativeStackNavigator()
 
 // Do a shared header style for every stack
-// learn about shared header style for every stack
 const stackOptions = {
   headerStyle: {
     backgroundColor: colors.primary
   },
-  headerTintColor: '#fff'
+  headerTintColor: colors.headerText
 }
 
-// header titles get name from routes parameters
+// header title from navigate('RecipeDetails', { recipeId, recipeName })
 const detailsOptions = ({ route }) => ({
-  title: route.params.recipeName
+  title: route.params?.recipeName ?? 'Recipe'
 })
 
 // home stacks
@@ -52,6 +48,7 @@ const SearchNav = () => (
   </SearchStack.Navigator>
 )
 
+// shopping list
 const ShoppingListNav = () => (
   <ShoppingListStack.Navigator screenOptions={stackOptions}>
     <ShoppingListStack.Screen name='ShoppingList' component={ShoppingList} options={{ title: 'Shopping List' }} />
@@ -66,13 +63,13 @@ const FavoritesNav = () => (
     <FavoritesStack.Screen name='RecipeDetails' component={RecipeDetails} options={detailsOptions} />
   </FavoritesStack.Navigator>
 )
-// the below is recommended by Windsurf autocomplete to prevent same name crashes.  I don't fully understand it so I have it here to follow-up ono later.
+
 // tab names end in 'Tab' so they do not collide with the stack screen names inside them
 const Tabs = () => (
   <NavigationContainer>
     <Tab.Navigator
       screenOptions={{
-        headerShown: false,                    // stacks will draw their own header. don't mess with this.
+        headerShown: false,                    // stacks will draw their own header.
         tabBarActiveTintColor: colors.primary
         // TODO: tab icons optional — @expo/vector-icons ships with Expo
       }}

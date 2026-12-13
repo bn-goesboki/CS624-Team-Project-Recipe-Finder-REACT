@@ -3,6 +3,7 @@
 
 import React from 'react'
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
+import { colors } from '../theme'
 
 // Button component that takes in a title and onPress function as props
 const Button = ({ title, onPress }) => (
@@ -17,13 +18,13 @@ const Button = ({ title, onPress }) => (
 const styles = StyleSheet.create({
   button: {
     height: 50,
-    backgroundColor: '#666',  // decided later if time
+    backgroundColor: colors.button,
     justifyContent: 'center',
     alignItems: 'center',
     margin: 10
   },
   buttonText: {
-    color: 'white',
+    color: 'white', // add colors theme or just hardcode for now
     fontSize: 18
   }
 })

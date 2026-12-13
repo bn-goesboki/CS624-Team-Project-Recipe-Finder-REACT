@@ -1,17 +1,24 @@
-// Do we want to instert/transform a databse - either downloaded or Ai generated for the recipes instead of typing them in manually?
+
 
 const recipes = [
-  // shape every recipe follows:
-  // {
-  //   id: '1',
-  //   name: 'Recipe name',
-  //   category: 'Dinner',
-  //   prepTime: '20 min',
-  //   image: require('../../assets/images/<file>.png'),
-  //   ingredients: [ { name: 'Flour', amount: '2 cups' } ],
-  //   instructions: [ 'Step one', 'Step two' ]
-  // }
-  // more recipes can be added here
+  {
+    id: '1',
+    name: 'Pancakes',
+    category: 'Breakfast',
+    prepTime: '20 min',
+    image: null,
+    ingredients: [
+      { name: 'Flour', amount: '1 1/2 cups' },
+      { name: 'Milk', amount: '1 1/4 cups' },
+      { name: 'Egg', amount: '1' }
+    ],
+    instructions: [
+      'Whisk the dry ingredients together.',
+      'Add milk and egg; stir until just combined.',
+      'Cook 1/4-cup portions on a hot griddle until golden.'
+    ]
+  }
+  // ...more recipes can be added here
 ]
 
 export default recipes
